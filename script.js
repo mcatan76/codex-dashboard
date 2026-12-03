@@ -12,6 +12,9 @@ const rows = document.querySelector('#user-rows');
 const search = document.querySelector('#search');
 const role = document.querySelector('#role-filter');
 const status = document.querySelector('#status-filter');
+const profileMenu = document.querySelector('.profile-menu');
+const profileToggle = document.querySelector('#profile-toggle');
+const profileDropdown = document.querySelector('#profile-dropdown');
 function render() {
   const query = search.value.trim().toLowerCase();
   const filtered = users.filter(u => (!query || u[0].toLowerCase().includes(query) || u[1].toLowerCase().includes(query)) && (!role.value || u[3] === role.value) && (!status.value || u[4] === status.value));
@@ -21,4 +24,23 @@ function render() {
 [search, role, status].forEach(control => control.addEventListener('input', render));
 document.querySelector('#add-user').addEventListener('click', () => alert('Add User action'));
 document.querySelector('#previous').disabled = true; document.querySelector('#next').disabled = true;
+profileToggle.addEventListener('click', () => {
+  const isOpen = profileToggle.getAttribute('aria-expanded') === 'true';
+  profileToggle.setAttribute('aria-expanded', String(!isOpen));
+  profileDropdown.hidden = isOpen;
+});
+document.addEventListener('click', event => {
+  if (!profileMenu.contains(event.target)) {
+    profileToggle.setAttribute('aria-expanded', 'false');
+    profileDropdown.hidden = true;
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    profileToggle.setAttribute('aria-expanded', 'false');
+    profileDropdown.hidden = true;
+    profileToggle.focus();
+  }
+});
+document.querySelector('#sign-out').addEventListener('click', () => alert('Sign out action'));
 render();

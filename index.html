@@ -17,8 +17,20 @@
 
       <section class="content">
         <header class="page-header">
-          <h1>Users</h1>
-          <p>Manage your team members and permissions</p>
+          <div>
+            <h1>Users</h1>
+            <p>Manage your team members and permissions</p>
+          </div>
+          <div class="profile-menu">
+            <button class="profile-avatar" id="profile-toggle" aria-expanded="false" aria-controls="profile-dropdown" aria-label="Open account menu for Marcos Catan">MC</button>
+            <div class="profile-dropdown" id="profile-dropdown" role="menu" hidden>
+              <div class="profile-summary">
+                <span class="profile-avatar profile-avatar-small" aria-hidden="true">MC</span>
+                <span><strong>Marcos Catan</strong><small>Administrator</small></span>
+              </div>
+              <button class="sign-out" id="sign-out" role="menuitem">Sign out</button>
+            </div>
+          </div>
         </header>
 
         <div class="toolbar">
